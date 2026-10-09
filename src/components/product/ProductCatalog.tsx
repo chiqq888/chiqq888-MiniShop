@@ -1,6 +1,16 @@
 import { useState } from "react";
-import Icon from "./Icon";
+import Icon from "../ui/Icon";
 import ProductList from "./ProductList";
+import type { Product, SortOrder } from "../../types/product";
+
+interface ProductCatalogProps {
+  products: Product[];
+  loading: boolean;
+  error: string;
+  onRetry: () => void;
+  onAddToCart: (product: Product) => void;
+  onViewDetail: (product: Product) => void;
+}
 
 function ProductCatalog({
   products,
@@ -9,10 +19,10 @@ function ProductCatalog({
   onRetry,
   onAddToCart,
   onViewDetail,
-}) {
+}: ProductCatalogProps) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [sort, setSort] = useState("default");
+  const [sort, setSort] = useState<SortOrder>("default");
 
   const categories = ["All"];
   for (const product of products) {
@@ -26,7 +36,7 @@ function ProductCatalog({
     setSort("default");
   }
 
-  function matchesFilters(product) {
+  function matchesFilters(product: Product) {
     const matchesSearch = product.title
       .toLowerCase()
       .includes(search.trim().toLowerCase());
@@ -38,12 +48,12 @@ function ProductCatalog({
   if (sort === "asc") filteredProducts.sort((a, b) => a.price - b.price);
   if (sort === "desc") filteredProducts.sort((a, b) => b.price - a.price);
 
-  function getCategoryCount(item) {
+  function getCategoryCount(item: string) {
     if (item === "All") return products.length;
     return products.filter((product) => product.category === item).length;
   }
 
-  function getCategoryClass(item) {
+  function getCategoryClass(item: string) {
     if (category === item) return "border-shop-ink bg-shop-ink text-white";
     return "border-[#e0e0e0] bg-white text-[#696969] hover:bg-[#f4f4f4]";
   }
@@ -131,7 +141,12 @@ function ProductCatalog({
                 className="w-full min-w-0 appearance-none rounded-shop border border-shop-border bg-white py-[13px] pr-11 pl-[15px] text-sm text-[#303030]"
                 aria-label="เรียงราคาสินค้า"
                 value={sort}
-                onChange={(event) => setSort(event.target.value)}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value === "default" || value === "asc" || value === "desc") {
+                    setSort(value);
+                  }
+                }}
               >
                 <option value="default">แนะนำสำหรับคุณ</option>
                 <option value="asc">Sort Price Low → High</option>

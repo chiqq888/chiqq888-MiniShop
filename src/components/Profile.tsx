@@ -1,4 +1,6 @@
-function Profile({ studentId, name, university }) {
+import type { ProfileData } from "../types/profile";
+
+function Profile({ studentId, name, university }: ProfileData) {
   return (
     <section
       className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-6 text-[#444] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-8 lg:grid-cols-[auto_auto_auto_minmax(0,1fr)]"

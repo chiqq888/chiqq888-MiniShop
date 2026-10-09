@@ -1,8 +1,15 @@
-import Modal from "./Modal";
+import Modal from "../ui/Modal";
 import ProductImage from "./ProductImage";
-import Icon from "./Icon";
+import Icon from "../ui/Icon";
+import type { Product } from "../../types/product";
 
-function ProductDetail({ product, onClose, onAddToCart }) {
+interface ProductDetailProps {
+  product: Product;
+  onClose: () => void;
+  onAddToCart: (product: Product) => void;
+}
+
+function ProductDetail({ product, onClose, onAddToCart }: ProductDetailProps) {
   function handleAddToCart() {
     onAddToCart(product);
   }

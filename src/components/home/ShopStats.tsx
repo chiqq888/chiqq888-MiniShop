@@ -1,6 +1,22 @@
-import Icon from "./Icon";
+import Icon from "../ui/Icon";
+import type { IconName } from "../ui/Icon";
+import type { Product } from "../../types/product";
 
-function StatCard({ icon, label, value, unit, onClick }) {
+interface StatCardProps {
+  icon: IconName;
+  label: string;
+  value: number;
+  unit: string;
+  onClick?: () => void;
+}
+
+interface ShopStatsProps {
+  products: Product[];
+  cartCount: number;
+  onOpenCart: () => void;
+}
+
+function StatCard({ icon, label, value, unit, onClick }: StatCardProps) {
   const content = (
     <>
       <span className="hidden size-[47px] shrink-0 place-items-center rounded-shop bg-shop-surface md:grid">
@@ -29,8 +45,8 @@ function StatCard({ icon, label, value, unit, onClick }) {
   return <div className={classes}>{content}</div>;
 }
 
-function ShopStats({ products, cartCount, onOpenCart }) {
-  const categories = [];
+function ShopStats({ products, cartCount, onOpenCart }: ShopStatsProps) {
+  const categories: string[] = [];
   for (const product of products) {
     if (!categories.includes(product.category))
       categories.push(product.category);

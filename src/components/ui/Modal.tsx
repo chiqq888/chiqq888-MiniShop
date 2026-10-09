@@ -1,11 +1,19 @@
 import { useEffect, useId, useRef } from "react";
+import type { MouseEvent, ReactNode, SyntheticEvent } from "react";
 
-function Modal({ title, children, onClose }) {
-  const dialogRef = useRef(null);
+interface ModalProps {
+  title: string;
+  children: ReactNode;
+  onClose: () => void;
+}
+
+function Modal({ title, children, onClose }: ModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    if (!dialog) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
@@ -15,12 +23,12 @@ function Modal({ title, children, onClose }) {
     };
   }, []);
 
-  function handleCancel(event) {
+  function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
     event.preventDefault();
     onClose();
   }
 
-  function handleBackdropClick(event) {
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
     if (event.target !== event.currentTarget) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const clickedOutside =

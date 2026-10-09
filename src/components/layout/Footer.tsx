@@ -1,4 +1,5 @@
-import Profile from "./Profile";
+import Profile from "../Profile";
+import { profile } from "../../data/profile";
 
 function Footer() {
   return (
@@ -14,11 +15,7 @@ function Footer() {
           YOUR EVERYDAY, SIMPLIFIED
         </strong>
       </div>
-      <Profile
-        studentId="67051099"
-        name="Ratchatapong Atteephok"
-        university="KING MONGKUT'S INSTITUTE OF TECHNOLOGY LADKRABANG"
-      />
+      <Profile {...profile} />
     </footer>
   );
 }

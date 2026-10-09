@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Icon from "./Icon";
-import laptop from "../assets/hero-laptop-cutout.png";
-import headphones from "../assets/hero-headphones-cutout.png";
-import backpack from "../assets/hero-backpack-cutout.png";
-import watch from "../assets/hero-watch-cutout.png";
+import Icon from "../ui/Icon";
+import laptop from "../../assets/hero-laptop-cutout.png";
+import headphones from "../../assets/hero-headphones-cutout.png";
+import backpack from "../../assets/hero-backpack-cutout.png";
+import watch from "../../assets/hero-watch-cutout.png";
 
 const slides = [
   {
@@ -50,12 +50,12 @@ function Hero() {
     return () => clearInterval(timer);
   }, [isPlaying]);
 
-  function getDotClass(index) {
+  function getDotClass(index: number) {
     if (index === currentSlide) return "w-[17px] rounded-[5px] bg-shop-ink";
     return "w-[7px] rounded-full bg-[#bdbdbd]";
   }
 
-  function moveSlide(direction) {
+  function moveSlide(direction: 1 | -1) {
     setCurrentSlide(
       (index) => (index + direction + slides.length) % slides.length,
     );

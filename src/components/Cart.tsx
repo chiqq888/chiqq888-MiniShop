@@ -1,8 +1,18 @@
-import Modal from "./Modal";
-import ProductImage from "./ProductImage";
-import Icon from "./Icon";
+import Modal from "./ui/Modal";
+import ProductImage from "./product/ProductImage";
+import Icon from "./ui/Icon";
+import type { CartItem, QuantityChange } from "../types/cart";
+import type { Product } from "../types/product";
 
-function Cart({ items, cartCount, onClose, onChangeQuantity, onRemove }) {
+interface CartProps {
+  items: CartItem[];
+  cartCount: number;
+  onClose: () => void;
+  onChangeQuantity: (id: Product["id"], delta: QuantityChange) => void;
+  onRemove: (item: CartItem) => void;
+}
+
+function Cart({ items, cartCount, onClose, onChangeQuantity, onRemove }: CartProps) {
   let total = 0;
   for (const item of items) {
     total += item.price * item.quantity;

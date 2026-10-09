@@ -1,6 +1,11 @@
 import Icon from "./Icon";
 
-function Toast({ message, onClose }) {
+interface ToastProps {
+  message: string;
+  onClose: () => void;
+}
+
+function Toast({ message, onClose }: ToastProps) {
   let visibility = "pointer-events-none translate-y-5 opacity-0";
   if (message) visibility = "pointer-events-auto translate-y-0 opacity-100";
 

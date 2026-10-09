@@ -1,7 +1,15 @@
 import { useState } from "react";
-import Icon from "./Icon";
+import type { ReactNode } from "react";
+import Icon from "../ui/Icon";
 
-function ProductImage({ image, name, icon, className = "" }) {
+interface ProductImageProps {
+  image?: string;
+  name: string;
+  icon?: ReactNode;
+  className?: string;
+}
+
+function ProductImage({ image, name, icon, className = "" }: ProductImageProps) {
   const [failedImage, setFailedImage] = useState("");
 
   if (image && failedImage !== image) {

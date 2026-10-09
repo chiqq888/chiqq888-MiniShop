@@ -1,5 +1,18 @@
-import Icon from "./Icon";
+import type { ReactNode } from "react";
+import type { ProductRating } from "../../types/product";
+import Icon from "../ui/Icon";
 import ProductImage from "./ProductImage";
+
+interface ProductCardProps {
+  name: string;
+  price: number;
+  image: string;
+  icon?: ReactNode;
+  category: string;
+  rating?: ProductRating;
+  onAddToCart: () => void;
+  onViewDetail: () => void;
+}
 
 function ProductCard({
   name,
@@ -10,7 +23,7 @@ function ProductCard({
   rating,
   onAddToCart,
   onViewDetail,
-}) {
+}: ProductCardProps) {
   return (
     <article
       className="
