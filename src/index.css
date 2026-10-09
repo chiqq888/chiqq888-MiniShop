@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai Looped", sans-serif;
+  --radius-shop: 15px;
+  --color-shop-ink: #242424;
+  --color-shop-muted: #767676;
+  --color-shop-border: #dedede;
+  --color-shop-bg: #f7f7f7;
+  --color-shop-surface: #f3f3f3;
+
+  --breakpoint-xs: 361px;
+  --breakpoint-sm: 541px;
+  --breakpoint-md: 801px;
+  --breakpoint-lg: 1101px;
+  --breakpoint-xl: 1600px;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+  body {
+    @apply min-w-[320px] bg-shop-bg font-sans text-base leading-[1.6] text-[#202020] antialiased;
+  }
+  button,
+  a {
+    @apply touch-manipulation;
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-[#202020];
+  }
+}
