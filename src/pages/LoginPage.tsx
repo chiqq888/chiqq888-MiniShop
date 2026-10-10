@@ -207,7 +207,7 @@ function LoginPage({ onBack }: LoginPageProps) {
           )}
         </button>
 
-        <p className="mt-5 min-h-10 text-center text-xs leading-5 text-shop-muted" role="status" aria-live="polite">
+        <p className="mt-5 min-h-10 text-center text-xs leading-5 text-red-500" role="status" aria-live="polite">
           {message}
         </p>
       </section>
