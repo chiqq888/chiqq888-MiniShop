@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "../ui/Icon";
+import HeaderBar from "./HeaderBar";
 
 interface HeaderProps {
   cartCount: number;
@@ -32,10 +33,7 @@ function Header({ cartCount, onOpenCart, onOpenLogin }: HeaderProps) {
   }
 
   return (
-    <header
-      ref={headerRef}
-      className="flex min-h-16 items-center justify-between gap-3 border-b border-[#e5e5e5] bg-white px-[max(5%,calc((100vw-1320px)/2))] md:gap-[30px]"
-    >
+    <HeaderBar headerRef={headerRef}>
       <a
         className="flex min-h-11 items-center"
         href="#main"
@@ -73,7 +71,7 @@ function Header({ cartCount, onOpenCart, onOpenLogin }: HeaderProps) {
           <Icon name="user" className="size-[22px]" />
         </button>
       </div>
-    </header>
+    </HeaderBar>
   );
 }
 export default Header;

@@ -7,6 +7,7 @@ import ProductDetail from "../components/product/ProductDetail";
 import Cart from "../components/Cart";
 import Footer from "../components/layout/Footer";
 import Toast from "../components/ui/Toast";
+import CheckoutPage from "./CheckoutPage";
 import { useProducts } from "../hooks/useProducts";
 import { useCart } from "../hooks/useCart";
 import type { Product } from "../types/product";
@@ -17,8 +18,13 @@ interface ShopPageProps {
 
 function ShopPage({ onOpenLogin }: ShopPageProps) {
   const { products, loading, error, retry } = useProducts();
-  const { cart, cartCount, addToCart, changeQuantity, removeItem } = useCart();
+  const {
+    cart, cartCount, allSelected, selectedItems, selectedCount, selectedTotal,
+    addToCart, changeQuantity, removeItem, removeSelectedItems,
+    toggleSelection, toggleAllSelection,
+  } = useCart();
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [notice, setNotice] = useState("");
 
@@ -34,6 +40,15 @@ function ShopPage({ onOpenLogin }: ShopPageProps) {
   function closeCart() {
     setCartOpen(false);
   }
+  function openCheckout() {
+    if (selectedCount === 0) return;
+    setCartOpen(false);
+    setCheckoutOpen(true);
+  }
+  function returnToCart() {
+    setCheckoutOpen(false);
+    setCartOpen(true);
+  }
   function closeDetail() {
     setSelectedProduct(null);
   }
@@ -44,6 +59,17 @@ function ShopPage({ onOpenLogin }: ShopPageProps) {
   function handleAddToCart(product: Product) {
     addToCart(product);
     setNotice(`เพิ่ม ${product.title} ลงตะกร้าแล้ว`);
+  }
+
+  if (checkoutOpen) {
+    return (
+      <CheckoutPage
+        items={selectedItems}
+        cartCount={selectedCount}
+        onBack={returnToCart}
+        onOpenLogin={onOpenLogin}
+      />
+    );
   }
 
   return (
@@ -100,9 +126,16 @@ function ShopPage({ onOpenLogin }: ShopPageProps) {
         <Cart
           items={cart}
           cartCount={cartCount}
+          allSelected={allSelected}
+          selectedCount={selectedCount}
+          selectedTotal={selectedTotal}
           onClose={closeCart}
+          onCheckout={openCheckout}
           onChangeQuantity={changeQuantity}
           onRemove={removeItem}
+          onRemoveSelected={removeSelectedItems}
+          onToggleSelection={toggleSelection}
+          onToggleAllSelection={toggleAllSelection}
         />
       )}
       <Toast message={notice} onClose={closeNotice} />

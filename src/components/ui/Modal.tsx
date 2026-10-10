@@ -5,9 +5,10 @@ interface ModalProps {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  headerAction?: ReactNode;
 }
 
-function Modal({ title, children, onClose }: ModalProps) {
+function Modal({ title, children, onClose, headerAction }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -47,17 +48,20 @@ function Modal({ title, children, onClose }: ModalProps) {
       onCancel={handleCancel}
       onClick={handleBackdropClick}
     >
-      <div className="mb-[25px] flex items-center justify-between gap-[15px]">
-        <h2 id={titleId} className="text-[19px] font-medium sm:text-[22px]">
+      <div className="mb-[25px] flex flex-wrap items-center justify-between gap-2 sm:gap-[15px]">
+        <h2 id={titleId} className="min-w-0 flex-1 text-[19px] font-medium sm:text-[22px]">
           {title}
         </h2>
-        <button
-          className="size-9 shrink-0 rounded-shop bg-[#f1f1f1] text-2xl"
-          aria-label="ปิดหน้าต่าง"
-          onClick={onClose}
-        >
-          ×
-        </button>
+        <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+          {headerAction}
+          <button
+            className="size-9 shrink-0 rounded-shop bg-[#f1f1f1] text-2xl"
+            aria-label="ปิดหน้าต่าง"
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </div>
       </div>
       {children}
     </dialog>

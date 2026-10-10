@@ -49,10 +49,10 @@ function LoginPage({ onBack }: LoginPageProps) {
         <button
           type="button"
           onClick={() => (isRegister ? switchMode("login") : onBack())}
-          className="mb-8 inline-flex items-center gap-2 text-sm text-shop-muted transition-colors hover:text-shop-ink"
+          className="mb-8 grid size-11 place-items-center rounded-shop border border-shop-border bg-white transition-colors hover:bg-shop-bg"
+          aria-label={isRegister ? "กลับไปหน้าเข้าสู่ระบบ" : "กลับไปหน้าร้าน"}
         >
-          <img className="size-4" src={undoLeft} alt="" aria-hidden="true" />
-          {isRegister ? "กลับไปหน้าเข้าสู่ระบบ" : "กลับไปหน้าร้าน"}
+          <img className="size-5" src={undoLeft} alt="" aria-hidden="true" />
         </button>
 
         <div className="mb-7 flex items-center justify-between gap-3">
