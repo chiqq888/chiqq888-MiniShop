@@ -7,18 +7,18 @@ import ProductDetail from "../components/product/ProductDetail";
 import Cart from "../components/Cart";
 import Footer from "../components/layout/Footer";
 import Toast from "../components/ui/Toast";
-import Modal from "../components/ui/Modal";
-import Profile from "../components/Profile";
-import { profile } from "../data/profile";
 import { useProducts } from "../hooks/useProducts";
 import { useCart } from "../hooks/useCart";
 import type { Product } from "../types/product";
 
-function ShopPage() {
+interface ShopPageProps {
+  onOpenLogin: () => void;
+}
+
+function ShopPage({ onOpenLogin }: ShopPageProps) {
   const { products, loading, error, retry } = useProducts();
   const { cart, cartCount, addToCart, changeQuantity, removeItem } = useCart();
   const [cartOpen, setCartOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [notice, setNotice] = useState("");
 
@@ -33,12 +33,6 @@ function ShopPage() {
   }
   function closeCart() {
     setCartOpen(false);
-  }
-  function openProfile() {
-    setProfileOpen(true);
-  }
-  function closeProfile() {
-    setProfileOpen(false);
   }
   function closeDetail() {
     setSelectedProduct(null);
@@ -63,7 +57,7 @@ function ShopPage() {
       <Header
         cartCount={cartCount}
         onOpenCart={openCart}
-        onOpenProfile={openProfile}
+        onOpenLogin={onOpenLogin}
       />
       <main id="main" className="mx-auto w-[90%] max-w-[1320px]">
         <div className="mt-[26px] mb-[26px] flex items-center justify-between gap-4 sm:mt-[38px]">
@@ -110,11 +104,6 @@ function ShopPage() {
           onChangeQuantity={changeQuantity}
           onRemove={removeItem}
         />
-      )}
-      {profileOpen && (
-        <Modal title="โปรไฟล์ผู้จัดทำ" onClose={closeProfile}>
-          <Profile {...profile} />
-        </Modal>
       )}
       <Toast message={notice} onClose={closeNotice} />
     </div>

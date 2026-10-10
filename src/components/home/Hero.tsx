@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import Icon from "../ui/Icon";
+import arrowLeft from "../../assets/arrow-left-svgrepo-com.svg";
+import arrowRight from "../../assets/arrow-right-svgrepo-com.svg";
 import laptop from "../../assets/hero-laptop-cutout.png";
 import headphones from "../../assets/hero-headphones-cutout.png";
 import backpack from "../../assets/hero-backpack-cutout.png";
@@ -34,7 +36,6 @@ const slides = [
 
 function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
   const current = slides[currentSlide];
   const slidePositions = [
     "translate-x-0",
@@ -43,12 +44,11 @@ function Hero() {
     "-translate-x-[300%]",
   ];
   useEffect(() => {
-    if (!isPlaying) return;
     const timer = setInterval(() => {
       setCurrentSlide((index) => (index + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, []);
 
   function getDotClass(index: number) {
     if (index === currentSlide) return "w-[17px] rounded-[5px] bg-shop-ink";
@@ -159,35 +159,25 @@ function Hero() {
           </div>
           <div className="flex gap-2">
             <button
-              className="grid size-10 place-items-center rounded-shop border border-[#d5d5d5] bg-white text-sm hover:border-shop-ink hover:bg-shop-ink hover:text-white"
-              aria-label={
-                isPlaying ? "หยุดสไลด์อัตโนมัติ" : "เปิดสไลด์อัตโนมัติ"
-              }
-              aria-pressed={isPlaying}
-              onClick={() => setIsPlaying((playing) => !playing)}
-            >
-              <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
-            </button>
-            <button
-              className="grid size-10 place-items-center rounded-shop border border-[#d5d5d5] bg-white text-xl hover:border-shop-ink hover:bg-shop-ink hover:text-white"
+              className="grid size-10 place-items-center rounded-shop border border-[#d5d5d5] bg-white hover:border-shop-ink hover:bg-shop-bg"
               aria-label="ภาพก่อนหน้า"
               onClick={() => moveSlide(-1)}
             >
-              ←
+              <img className="size-5" src={arrowLeft} alt="" aria-hidden="true" />
             </button>
             <button
-              className="grid size-10 place-items-center rounded-shop border border-[#d5d5d5] bg-white text-xl hover:border-shop-ink hover:bg-shop-ink hover:text-white"
+              className="grid size-10 place-items-center rounded-shop border border-[#d5d5d5] bg-white hover:border-shop-ink hover:bg-shop-bg"
               aria-label="ภาพถัดไป"
               onClick={() => moveSlide(1)}
             >
-              →
+              <img className="size-5" src={arrowRight} alt="" aria-hidden="true" />
             </button>
           </div>
         </div>
         <span
           className="sr-only"
           role="status"
-          aria-live={isPlaying ? "off" : "polite"}
+          aria-live="off"
         >
           ภาพ {currentSlide + 1} จาก {slides.length}: {current.name}
         </span>

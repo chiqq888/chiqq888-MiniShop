@@ -4,10 +4,10 @@ import Icon from "../ui/Icon";
 interface HeaderProps {
   cartCount: number;
   onOpenCart: () => void;
-  onOpenProfile: () => void;
+  onOpenLogin: () => void;
 }
 
-function Header({ cartCount, onOpenCart, onOpenProfile }: HeaderProps) {
+function Header({ cartCount, onOpenCart, onOpenLogin }: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const [floatingCart, setFloatingCart] = useState(false);
   const floatingShadow = floatingCart
@@ -37,17 +37,16 @@ function Header({ cartCount, onOpenCart, onOpenProfile }: HeaderProps) {
       className="flex min-h-16 items-center justify-between gap-3 border-b border-[#e5e5e5] bg-white px-[max(5%,calc((100vw-1320px)/2))] md:gap-[30px]"
     >
       <a
-        className="flex min-h-11 items-center gap-2 text-xl font-semibold tracking-[-.5px]"
+        className="flex min-h-11 items-center"
         href="#main"
-        aria-label="MiniShop กลับไปด้านบน"
+        aria-label="chiqq chiSHOP กลับไปด้านบน"
       >
-        <span className="grid size-8 place-items-center rounded-full bg-[#202020]">
-          <Icon name="box" className="size-[18px]" white />
-        </span>
-        <span>
-          MiniShop
-          <sup className="ml-0.5 align-top text-[9px] leading-[2.5]">®</sup>
-        </span>
+        <img
+          className="h-7 w-auto"
+          src="/chiqq_chiSHOP.svg"
+          alt=""
+          aria-hidden="true"
+        />
       </a>
       <div className={`ml-auto flex items-center gap-2 ${actionsPosition}`}>
         <button
@@ -68,9 +67,8 @@ function Header({ cartCount, onOpenCart, onOpenProfile }: HeaderProps) {
         <button
           type="button"
           className={`grid size-11 place-items-center rounded-shop border border-shop-border bg-white transition-shadow hover:bg-shop-bg ${floatingShadow}`}
-          aria-label="เปิดโปรไฟล์"
-          aria-haspopup="dialog"
-          onClick={onOpenProfile}
+          aria-label="เข้าสู่ระบบ"
+          onClick={onOpenLogin}
         >
           <Icon name="user" className="size-[22px]" />
         </button>
